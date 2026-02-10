@@ -1,0 +1,74 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: #000;
+	color: #fff;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+	color: inherit;
+}
+
+.card {
+	background: #fff;
+	color: #111;
+	padding: 8px;
+	border-radius: 4px;
+	margin: 8px 0;
+}
+
+.card-title {
+	font-size: 18px;
+	margin-bottom: 6px;
+}
+
+.card-subtitle {
+	font-size: 15px;
+	opacity: 0.85;
+}
+
+.info-section {
+	background: transparent;
+	padding: 6px;
+	border-radius: 4px;
+}
+
+.btn {
+	padding: 5px 8px;
+	border-radius: 4px;
+}
+
+.btn-primary {
+	background: #2d6cdf;
+	color: #fff;
+	border: 0;
+}
+
+.btn-outline-primary {
+	border: 1px solid #2d6cdf;
+	color: #2d6cdf;
+	background: transparent;
+}
+
+.stars {
+	color: #fc0;
+}
+
+.toast-notification {
+	position: fixed;
+	right: 8px;
+	bottom: 8px;
+	background: #222;
+	padding: 6px;
+	border-radius: 4px;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.toast-notification.show {
+	opacity: 1;
+}
