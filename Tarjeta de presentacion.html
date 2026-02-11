@@ -1,1 +1,59 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tarjeta de Presentación</title><link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"><link rel="stylesheet" href="STYLES.CSS"></head><body><div class="container-fluid bg-gradient min-vh-100 py-5"><div class="row"><div class="col-12 col-lg-6 mx-auto"><div class="card shadow-lg border-0 mb-0"><div class="card-body"><h2 id="plataforma-nombre" class="card-title fw-bold text-dark mb-2"></h2><div id="plataforma-info" class="info-section mb-4"></div><div class="mb-4"><h6 class="fw-bold">Servicios:</h6><div id="plataforma-servicios"></div><button id="toggle-servicios" class="btn btn-outline-primary btn-sm mt-2">Mostrar más</button></div><div class="mb-4"><h6 class="fw-bold">Estadísticas:</h6><div id="plataforma-stats" class="row text-center"></div></div><div class="mb-4"><h6 class="fw-bold">Plataformas:</h6><div id="plataforma-links" class="d-flex gap-2 flex-wrap"></div></div><div id="plataforma-botones" class="d-flex gap-2 justify-content-center"></div></div></div><div class="card shadow-lg border-0 mt-0"><div class="card-body text-center"><h2 id="persona-nombre" class="card-title fw-bold text-dark mb-2"></h2><p id="persona-profesion" class="card-subtitle text-primary fw-semibold mb-3"></p><div id="persona-info" class="info-section mb-4"></div><div id="persona-botones" class="d-flex gap-2 justify-content-center"></div></div></div></div></div></div><div id="toast" class="toast-notification"><span id="toast-message"></span></div><script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script><script src="JAVA.JS"></script></body></html>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="STYLES.CSS">
+</head>
+<body>
+    <div class="container-fluid bg-gradient min-vh-100 py-5">
+        <div class="row">
+            <div class="col-12 col-lg-6 mx-auto">
+                <div class="card shadow-lg border-0 mb-0">
+                    <div class="card-body">
+                        <h2 id="plataforma-nombre" class="card-title fw-bold text-dark mb-2"></h2>
+                        <div id="plataforma-info" class="info-section mb-4"></div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Servicios:</h6>
+                            <div id="plataforma-servicios"></div>
+                            <button id="toggle-servicios" class="btn btn-outline-primary btn-sm mt-2">Mostrar más</button>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Estadísticas:</h6>
+                            <div id="plataforma-stats" class="row text-center"></div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Plataformas:</h6>
+                            <div id="plataforma-links" class="d-flex gap-2 flex-wrap"></div>
+                        </div>
+                        
+                        <div id="plataforma-botones" class="d-flex gap-2 justify-content-center"></div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg border-0 mt-0">
+                    <div class="card-body text-center">
+                        <h2 id="persona-nombre" class="card-title fw-bold text-dark mb-2"></h2>
+                        <p id="persona-profesion" class="card-subtitle text-primary fw-semibold mb-3"></p>
+                        <div id="persona-info" class="info-section mb-4"></div>
+                        <div id="persona-botones" class="d-flex gap-2 justify-content-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notification">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="JAVA.JS"></script>
+</body>
+</html>

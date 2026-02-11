@@ -1,4 +1,4 @@
-var persona = {
+const personaData = {
   nombre: "Dilan Adarme",
   profesion: "Student Software Analysis and Development",
   email: "santiagoadarme2008@gmail.com",
@@ -6,11 +6,13 @@ var persona = {
   pais: "Colombia"
 };
 
-var plataforma = {
-  nombre: "Platform for workshops",
-  email: "info@edutaller.com",
-  ubicacion: "Colombia",
-  disponibilidad: "24/7",
+const plataformaData = {
+  nombre: "Platform for workshops and workshops",
+  contacto: {
+    email: "info@edutaller.com",
+    ubicacion: "Colombia",
+    disponibilidad: "24/7"
+  },
   servicios: [
     { nombre: "Programación Web", nivel: 92, categoria: "Tech" },
     { nombre: "Diseño Gráfico", nivel: 88, categoria: "Creative" },
@@ -20,83 +22,123 @@ var plataforma = {
     { nombre: "Soft Skills", nivel: 83, categoria: "Professional" }
   ],
   links: [
-    { nombre: "Udemy", url: "https://www.udemy.com", icono: "🎓" },
-    { nombre: "Coursera", url: "https://www.coursera.org", icono: "📚" },
-    { nombre: "YouTube", url: "https://www.youtube.com", icono: "📺" }
-  ]
+    { plataforma: "Udemy", url: "https://www.udemy.com", icono: "🎓" },
+    { plataforma: "Coursera", url: "https://www.coursera.org", icono: "📚" },
+    { plataforma: "YouTube", url: "https://www.youtube.com", icono: "📺" }
+  ],
+  stats: {
+    contenido: "500+ horas",
+    actualizacion: "Semanal",
+    disponibilidad: "24/7",
+    soporte: "Ilimitado"
+  }
 };
 
-var mostrandoTodos = false;
+const personaNombre = document.getElementById("persona-nombre");
+const personaProfesion = document.getElementById("persona-profesion");
+const personaInfo = document.getElementById("persona-info");
+const personaBotones = document.getElementById("persona-botones");
 
-function mostrarPersona() {
-  document.getElementById("persona-nombre").textContent = persona.nombre;
-  document.getElementById("persona-profesion").textContent = persona.profesion;
-  document.getElementById("persona-info").innerHTML = 
-    "<p class='mb-2'><i class='fas fa-envelope'></i> <strong>Email:</strong> " + persona.email + "</p>" +
-    "<p class='mb-2'><i class='fas fa-phone'></i> <strong>WhatsApp:</strong> " + persona.telefono + "</p>" +
-    "<p class='mb-0'><i class='fas fa-globe'></i> <strong>País:</strong> " + persona.pais + "</p>";
+const plataformaNombre = document.getElementById("plataforma-nombre");
+const plataformaInfo = document.getElementById("plataforma-info");
+const plataformaServicios = document.getElementById("plataforma-servicios");
+const plataformaStats = document.getElementById("plataforma-stats");
+const plataformaLinks = document.getElementById("plataforma-links");
+const plataformaBotones = document.getElementById("plataforma-botones");
+const toggleBtn = document.getElementById("toggle-servicios");
+
+let mostrandoTodosServicios = false;
+
+const renderPersona = () => {
+  const { nombre, profesion, email, telefono, pais } = personaData;
   
-  document.getElementById("persona-botones").innerHTML =
-    "<a href='https://mail.google.com/mail/?to=" + persona.email + "' target='_blank' class='btn btn-primary btn-sm'><i class='fas fa-envelope'></i> Gmail</a>" +
-    "<a href='https://wa.me/" + persona.telefono.replace(/\D/g, "") + "' target='_blank' class='btn btn-primary btn-sm'><i class='fab fa-whatsapp'></i> WhatsApp</a>";
-}
-
-function mostrarServicios() {
-  var items = mostrandoTodos ? plataforma.servicios : plataforma.servicios.slice(0, 3);
-  var html = "";
+  personaNombre.textContent = nombre;
+  personaProfesion.textContent = profesion;
   
-  for (var i = 0; i < items.length; i++) {
-    var s = items[i];
-    var estrellas = Math.round(s.nivel / 20);
-    var filled = "";
-    for (var j = 0; j < estrellas; j++) filled += "★";
-    var empty = "";
-    for (var k = 0; k < 5 - estrellas; k++) empty += "☆";
-    
-    html += "<div class='mb-3'><div class='d-flex justify-content-between align-items-center mb-1'>" +
-            "<span class='fw-500'>" + s.nombre + "</span><small class='text-muted'>" + s.categoria + "</small></div>" +
-            "<div class='stars mb-1' style='font-size:1rem;color:#f5b50a;'>" + filled + empty + "</div></div>";
-  }
+  personaInfo.innerHTML = `
+    <p class="mb-2"><i class="fas fa-envelope text-danger"></i> <strong>Email:</strong> ${email}</p>
+    <p class="mb-2"><i class="fas fa-phone text-success"></i> <strong>WhatsApp:</strong> ${telefono}</p>
+    <p class="mb-0"><i class="fas fa-globe text-info"></i> <strong>País:</strong> ${pais}</p>
+  `;
   
-  document.getElementById("plataforma-servicios").innerHTML = html;
-  document.getElementById("toggle-servicios").textContent = mostrandoTodos ? "Mostrar menos" : "Mostrar más";
-}
+  personaBotones.innerHTML = `
+    <a href="https://mail.google.com/mail/?to=${email}" target="_blank" class="btn btn-danger btn-sm">
+      <i class="fas fa-envelope"></i> Gmail
+    </a>
+    <a href="https://wa.me/${telefono.replace(/\D/g, '')}" target="_blank" class="btn btn-success btn-sm">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  `;
+};
 
-function mostrarPlataforma() {
-  document.getElementById("plataforma-nombre").textContent = plataforma.nombre;
-  document.getElementById("plataforma-info").innerHTML =
-    "<p class='mb-1'><strong>Email:</strong> " + plataforma.email + "</p>" +
-    "<p class='mb-1'><strong>Ubicación:</strong> " + plataforma.ubicacion + "</p>" +
-    "<p class='mb-0'><strong>Disponibilidad:</strong> " + plataforma.disponibilidad + "</p>";
-}
+const renderPlataforma = (mostrarTodos = false) => {
+  const { nombre, contacto, servicios, stats } = plataformaData;
+  
+  plataformaNombre.textContent = nombre;
+  
+  plataformaInfo.innerHTML = `
+    <p class="mb-1"><strong>Email:</strong> ${contacto.email}</p>
+    <p class="mb-1"><strong>Ubicación:</strong> ${contacto.ubicacion}</p>
+    <p class="mb-0"><strong>Disponibilidad:</strong> ${contacto.disponibilidad}</p>
+  `;
+  
+  const serviciosAMostrar = mostrarTodos ? servicios : servicios.slice(0, 3);
+  
+  plataformaServicios.innerHTML = serviciosAMostrar.map(({ nombre, nivel, categoria }) => {
+    const estrellas = Math.round(nivel / 20);
+    const filled = '★'.repeat(estrellas);
+    const empty = '☆'.repeat(5 - estrellas);
+    return `
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="fw-500">${nombre}</span>
+        <small class="text-muted">${categoria}</small>
+      </div>
+      <div class="stars mb-1" style="font-size:1rem;color:#f5b50a;">
+        ${filled}${empty}
+      </div>
+    </div>
+  `;
+  }).join("");
+  
+  toggleBtn.textContent = mostrarTodos ? "Mostrar menos" : "Mostrar más";
+  
+  const statsArray = [
+    { label: "Contenido", valor: stats.contenido },
+    { label: "Actualización", valor: stats.actualizacion },
+    { label: "Disponibilidad", valor: stats.disponibilidad },
+    { label: "Soporte", valor: stats.soporte }
+  ];
+  
+  plataformaStats.innerHTML = statsArray.map(({ label, valor }) => `
+    <div class="col-6 mb-3">
+      <div class="text-center">
+        <p class="mb-0 fw-bold text-primary">${valor}</p>
+        <small class="text-muted">${label}</small>
+      </div>
+    </div>
+  `).join("");
+  
+  plataformaLinks.innerHTML = plataformaData.links.map(({ plataforma, url, icono }) => `
+    <a href="${url}" class="btn btn-outline-primary btn-sm">
+      ${icono} ${plataforma}
+    </a>
+  `).join("");
+  
+  plataformaBotones.innerHTML = "";
+};
 
-function mostrarLinks() {
-  var html = "";
-  for (var i = 0; i < plataforma.links.length; i++) {
-    var link = plataforma.links[i];
-    html += "<a href='" + link.url + "' target='_blank' class='btn btn-outline-primary btn-sm'>" + 
-            link.icono + " " + link.nombre + "</a>";
-  }
-  document.getElementById("plataforma-links").innerHTML = html;
-}
+const toggleServicios = () => {
+  mostrandoTodosServicios = !mostrandoTodosServicios;
+  renderPlataforma(mostrandoTodosServicios);
+};
 
-function mostrarStats() {
-  var html = "<div class='col-6 mb-3'><div class='text-center'><p class='mb-0 fw-bold text-primary'>500+ horas</p><small class='text-muted'>Contenido</small></div></div>" +
-             "<div class='col-6 mb-3'><div class='text-center'><p class='mb-0 fw-bold text-primary'>Semanal</p><small class='text-muted'>Actualización</small></div></div>" +
-             "<div class='col-6 mb-3'><div class='text-center'><p class='mb-0 fw-bold text-primary'>24/7</p><small class='text-muted'>Disponibilidad</small></div></div>" +
-             "<div class='col-6 mb-3'><div class='text-center'><p class='mb-0 fw-bold text-primary'>Ilimitado</p><small class='text-muted'>Soporte</small></div></div>";
-  document.getElementById("plataforma-stats").innerHTML = html;
-}
+toggleBtn.addEventListener("click", toggleServicios);
 
-function alternarServicios() {
-  mostrandoTodos = !mostrandoTodos;
-  mostrarServicios();
-}
+const init = () => {
+  renderPersona();
+  renderPlataforma();
+  
+};
 
-document.getElementById("toggle-servicios").addEventListener("click", alternarServicios);
-
-mostrarPersona();
-mostrarPlataforma();
-mostrarServicios();
-mostrarStats();
-mostrarLinks();
+init();
